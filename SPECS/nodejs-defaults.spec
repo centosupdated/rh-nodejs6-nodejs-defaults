@@ -5,7 +5,7 @@
 
 Name:           %{?scl_prefix}nodejs-defaults
 Version:        1.0.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A simple one level options merge utility
 License:        MIT
 Url:            https://github.com/tmpvar/defaults
@@ -13,7 +13,7 @@ Source:         http://registry.npmjs.org/defaults/-/defaults-%{version}.tgz
 BuildRequires:  %{?scl_prefix}nodejs-devel
 BuildRequires:	%{?scl_prefix}runtime
 BuildArch:      noarch
-ExclusiveArch:  %{ix86} x86_64 %{arm} noarch
+ExclusiveArch:  %{nodejs_arches} noarch
 
 %if 0%{enable_tests}
 BuildRequires:    %{?scl_prefix}npm(tap)
@@ -45,6 +45,9 @@ node test.js
 %{nodejs_sitelib}/defaults
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.0.3-2
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Wed Sep 07 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.0.3-1
 - Updated with script, add license
 
